@@ -2,7 +2,6 @@ package land.beezz.craft;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -26,7 +25,7 @@ final class Ui {
     /** A filled rectangle drawn as a textured quad (plain fills can land under the screen picture). */
     static void rect(GuiGraphicsExtractor g, int x, int y, int w, int h, int color) {
         if (w <= 0 || h <= 0) return;
-        g.blit(RenderPipelines.GUI_TEXTURED, WHITE, x, y, 0, 0, w, h, 16, 16, 16, 16, color);
+        Compat.blit(g, WHITE, x, y, 0, 0, w, h, 16, 16, 16, 16, color);
     }
 
     /** Rectangle with 2 px rounded corners. */
@@ -48,7 +47,7 @@ final class Ui {
     }
 
     static void icon(GuiGraphicsExtractor g, Identifier tex, int x, int y, int size, int color) {
-        g.blit(RenderPipelines.GUI_TEXTURED, tex, x, y, 0, 0, size, size, 32, 32, 32, 32, color);
+        Compat.blit(g, tex, x, y, 0, 0, size, size, 32, 32, 32, 32, color);
     }
 
     /** A keyboard key cap with its name, e.g. Ctrl. @return its width */

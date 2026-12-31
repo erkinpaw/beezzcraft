@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.18.4'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
 }
 
 version = project.mod_version + "+" + project.minecraft_version.tokenize(".").take(2).join(".")
@@ -15,6 +15,10 @@ loom {
         }
     }
 }
+
+// calls that differ between game versions live in src/compat-*
+def mcMinor = project.minecraft_version.tokenize(".")[1] as int
+sourceSets.client.java.srcDir(mcMinor >= 4 ? "src/compat-26.4/java" : "src/compat-26.1/java")
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"

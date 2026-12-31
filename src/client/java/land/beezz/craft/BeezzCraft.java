@@ -1,11 +1,9 @@
 package land.beezz.craft;
 
-import land.beezz.craft.mixin.AbstractContainerScreenAccessor;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
@@ -81,7 +79,7 @@ public final class BeezzCraft implements ClientModInitializer {
             Recipes.forget();
             wheel = null;
         });
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("beezzcraft", "queue"), (g, delta) -> hud(g));
+        Compat.hud(Identifier.fromNamespaceAndPath("beezzcraft", "queue"), BeezzCraft::hud);
         Config.get();
         LOG.info("BeezzCraft ready: wheel key (Alt by default) + right click on an item in the inventory or at a crafting table");
     }
@@ -139,9 +137,9 @@ public final class BeezzCraft implements ClientModInitializer {
             if (!wheel.click(mx, my, button, shift, ctrl)) wheel = null;
             return false;
         }
-        if (Boolean.getBoolean("beezzcraft.debug")) LOG.info("click button={} alt={} slot={}", button, alt, ((AbstractContainerScreenAccessor) screen).beezzcraft$hoveredSlot());
+        if (Boolean.getBoolean("beezzcraft.debug")) LOG.info("click button={} alt={} slot={}", button, alt, Compat.hoveredSlot(screen));
         if (!alt || button != InputConstants.MOUSE_BUTTON_RIGHT) return true;
-        Slot slot = ((AbstractContainerScreenAccessor) screen).beezzcraft$hoveredSlot();
+        Slot slot = Compat.hoveredSlot(screen);
         if (slot == null || !slot.hasItem()) return true;
         open(screen, slot.getItem(), mx, my);
         return false;
@@ -188,7 +186,7 @@ public final class BeezzCraft implements ClientModInitializer {
      * The open screen. 26.2+ keeps it in Gui (mc.gui.screen()), 26.1 in the Minecraft.screen field; found once at run
      * time so one jar source builds for every supported version.
      */
-    static Screen screen(Minecraft mc) {
+    public static Screen screen(Minecraft mc) {
         try {
             if (screenGetter == null) {
                 var lookup = java.lang.invoke.MethodHandles.publicLookup();

@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** No item tooltip of the slot under the wheel: the wheel shows its own. */
 @Mixin(AbstractContainerScreen.class)
-public abstract class AbstractContainerScreenMixin {
+public abstract class SlotTooltipMixin {
     @Inject(method = "extractTooltip", at = @At("HEAD"), cancellable = true)
     private void beezzcraft$noSlotTooltip(GuiGraphicsExtractor g, int mx, int my, CallbackInfo ci) {
         if (BeezzCraft.wheelOpenOn(this)) ci.cancel();

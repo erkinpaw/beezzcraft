@@ -9,9 +9,10 @@
 
 | Minecraft | Файл |
 |---|---|
-| 26.3 | [beezzcraft-1.0.1+26.3.jar](https://github.com/erkinpaw/beezzcraft/releases/download/v1.0.1/beezzcraft-1.0.1+26.3.jar) |
-| 26.2 | [beezzcraft-1.0.1+26.2.jar](https://github.com/erkinpaw/beezzcraft/releases/download/v1.0.1/beezzcraft-1.0.1+26.2.jar) |
-| 26.1 – 26.1.2 | [beezzcraft-1.0.1+26.1.jar](https://github.com/erkinpaw/beezzcraft/releases/download/v1.0.1/beezzcraft-1.0.1+26.1.jar) |
+| 26.4 – 26.4.1 | [beezzcraft-1.0.2+26.4.jar](https://github.com/erkinpaw/beezzcraft/releases/download/v1.0.2/beezzcraft-1.0.2+26.4.jar) |
+| 26.3 | [beezzcraft-1.0.2+26.3.jar](https://github.com/erkinpaw/beezzcraft/releases/download/v1.0.2/beezzcraft-1.0.2+26.3.jar) |
+| 26.2 | [beezzcraft-1.0.2+26.2.jar](https://github.com/erkinpaw/beezzcraft/releases/download/v1.0.2/beezzcraft-1.0.2+26.2.jar) |
+| 26.1 – 26.1.2 | [beezzcraft-1.0.2+26.1.jar](https://github.com/erkinpaw/beezzcraft/releases/download/v1.0.2/beezzcraft-1.0.2+26.1.jar) |
 
 Все версии — на странице [Releases](https://github.com/erkinpaw/beezzcraft/releases) и на сайте
 [beezzland.com](https://beezzland.com/ai-mods/beezzcraft-koleso-krafta.html).
@@ -43,7 +44,7 @@
 
 ## English
 
-Fabric client mod for Minecraft **26.1 – 26.3**: **Alt + right click** (the key is rebindable in Options → Controls → Key Binds → BeezzCraft) on an item in the inventory or at a crafting table opens
+Fabric client mod for Minecraft **26.1 – 26.4**: **Alt + right click** (the key is rebindable in Options → Controls → Key Binds → BeezzCraft) on an item in the inventory or at a crafting table opens
 an octagon wheel of everything you can craft from it.
 
 - **Inner ring**: what you can craft right now. **Grey**: missing resources.
@@ -84,7 +85,7 @@ JAVA_HOME=<JDK 25> ./gradlew build runClientGameTest
 ```
 
 `build/libs/beezzcraft-<version>+26.3.jar` is the mod (needs Fabric API). One source builds for every supported
-version; `tools/build-all.sh` builds and game-tests 26.1, 26.2 and 26.3 and puts the jars in `dist/`. The few API
+version; `tools/build-all.sh` builds and game-tests 26.1, 26.2, 26.3 and 26.4 and puts the jars in `dist/`. The few API
 differences (the open screen, the vanilla data pack, the recipe codec) are looked up at run time.
 
 `runClientGameTest` starts a real client and world, then walks through the mod:
